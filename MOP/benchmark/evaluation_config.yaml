@@ -1,0 +1,86 @@
+tasks_to_run:
+  - "arc_challenge"
+  - "arc_easy"
+  - "boolq"
+  - "hellaswag"
+  - "mmlu_all_subjects"
+  - "openbookqa"
+  - "winogrande"
+  - "gsm8k"
+  - "math"
+  - "humaneval"
+  - "mbpp"
+
+evaluation_groups:
+  group1:
+    name: "Full Benchmark (7)"
+    datasets: ["arc_challenge", "arc_easy", "boolq", "hellaswag", "mmlu_all_subjects", "openbookqa", "winogrande"]
+    calculate_average: true
+    
+  group2:
+    name: "No-MMLU Benchmark (6)"
+    datasets: ["arc_challenge", "arc_easy", "boolq", "hellaswag", "openbookqa", "winogrande"]
+    calculate_average: true
+    
+  group3:
+    name: "Math Reasoning (2)"
+    datasets: ["gsm8k", "math"]
+    calculate_average: true
+    
+  group4:
+    name: "Code Generation (2)"
+    datasets: ["humaneval", "mbpp"]
+    calculate_average: true
+
+dataset_splits:
+  arc_challenge: "test"
+  arc_easy: "test"
+  boolq: "validation"
+  gsm8k: "test"
+  hellaswag: "validation"
+  humaneval: "test"
+  math: "test"
+  mbpp: "test"
+  mmlu_all_subjects: "test"
+  openbookqa: "test"
+  winogrande: "validation"
+
+sampling_params:
+  math:
+    temperature: 0.0
+    max_tokens: 1536
+    top_p: 1.0
+    stop: ["\n\nQuestion:", "\n\nProblem:", "\nQ:", "User:"]
+    
+  code:
+    temperature: 0.0
+    max_tokens: 1024
+    top_p: 1.0
+    stop: ["\nclass ", "\n\n#", "\nprint(", "\n\n\n", "\nif __name__"]
+    
+  default:
+    temperature: 0.0
+    max_tokens: 64
+    top_p: 1.0
+    stop: ["\n", ".", ",", "Question:"]
+
+code_execution:
+  enabled: true
+  timeout_seconds: 15
+  python_executable: "python3"
+
+model_config:
+  gpu_memory_utilization: 0.9
+  max_model_len: 4096
+  swap_space: 16
+  enforce_eager: false
+  trust_remote_code: true
+
+logging:
+  level: "INFO"
+  save_samples: false
+  max_samples_to_log: 10
+
+debug:
+  enabled: false
+  max_samples_per_dataset: 100
